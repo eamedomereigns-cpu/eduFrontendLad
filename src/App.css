@@ -151,3 +151,38 @@ h2 {
     font-size: 1.6rem;
   }
 }
+
+/* Loading message styling */
+.loading-message {
+  color: #1e90ff;          /* bright blue */
+  font-weight: 600;         /* slightly bold */
+  font-size: 1rem;          /* default font size */
+  margin: 10px 0;
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Error message styling */
+.error-message {
+  color: #ff4d4f;           /* bright red */
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 10px 0;
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+  background-color: #ffe6e6; /* light red background */
+  padding: 8px 12px;
+  border-radius: 5px;
+  word-wrap: break-word;     /* prevent overflow on small screens */
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 600px) {
+  .loading-message,
+  .error-message {
+    font-size: 0.9rem;        /* slightly smaller font */
+    padding: 6px 10px;        /* reduce padding */
+    margin: 8px 0;            /* tighter spacing */
+  }
+}
+

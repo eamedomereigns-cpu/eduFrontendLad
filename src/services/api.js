@@ -7,6 +7,15 @@ const api = axios.create({
   },
 });
 
-export const predictStudentPerformance = (payload) => {
-  return api.post("/predict", payload);
+export const warmupApi = () => {
+  return api.get("/health");
+};
+
+export const predictStudentPerformance = async (payload) => {
+  try {
+    const response = await api.post("/predict", payload);
+    return response.data;
+  } catch (err) {
+    throw new Error("Server is warming up. Please try again in a moment.");
+  }
 };
