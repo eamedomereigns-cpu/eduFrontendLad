@@ -20,7 +20,7 @@ const Home = () => {
 
     try {
       const response = await predictStudentPerformance(formData);
-      setResult(response.data.predicted_target);
+      setResult(response.predicted_target);
     } catch (err) {
       setError(
         err?.message ||
