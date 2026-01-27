@@ -10,13 +10,81 @@ const Home = () => {
   const [error, setError] = useState(null);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+const { name, value } = e.target;
+    
+    const numericFields = [
+      'Hours_Studied', 
+      'Attendance', 
+      'Sleep_Hours',
+      'Previous_Scores', 
+      'Tutoring_Sessions', 
+      'Physical_Activity'
+    ];
+    
+    const processedValue = numericFields.includes(name) 
+      ? (value === '' ? '' : Number(value))
+      : value;
+    
+    setFormData({ ...formData, [name]: processedValue });  
+  };
+
+  const validateForm = () => {
+    const requiredFields = [
+      'Hours_Studied',
+      'Attendance',
+      'Sleep_Hours',
+      'Previous_Scores',
+      'Tutoring_Sessions',
+      'Physical_Activity',
+      'Parental_Involvement',
+      'Access_to_Resources',
+      'Extracurricular_Activities',
+      'Motivation_Level',
+      'Internet_Access',
+      'Family_Income',
+      'Teacher_Quality',
+      'School_Type',
+      'Peer_Influence',
+      'Learning_Disabilities',
+      'Parental_Education_Level',
+      'Distance_from_Home',
+      'Gender'
+    ];
+
+    for (let field of requiredFields) {
+      if (formData[field] === undefined || formData[field] === '') {
+        return `Please fill in: ${field.replace(/_/g, ' ')}`;
+      }
+    }
+
+    if (formData.Hours_Studied < 0 || formData.Hours_Studied > 168) {
+      return 'Hours studied must be between 0 and 168';
+    }
+    if (formData.Attendance < 0 || formData.Attendance > 100) {
+      return 'Attendance must be between 0 and 100';
+    }
+    if (formData.Sleep_Hours < 0 || formData.Sleep_Hours > 24) {
+      return 'Sleep hours must be between 0 and 24';
+    }
+    if (formData.Previous_Scores < 0 || formData.Previous_Scores > 100) {
+      return 'Previous scores must be between 0 and 100';
+    }
+
+    return null;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    const validationError = validateForm();
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
     setLoading(true);
     setError(null);
+    setResult(null); 
 
     try {
       const response = await predictStudentPerformance(formData);
@@ -56,6 +124,7 @@ const Home = () => {
         onSubmit={handleSubmit}
         onChange={handleChange}
         disabled={loading}
+        formData={formData}
       />
 
       <ResultCard result={result} />
