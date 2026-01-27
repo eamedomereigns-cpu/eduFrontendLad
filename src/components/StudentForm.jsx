@@ -1,4 +1,4 @@
-const StudentForm = ({ onSubmit, onChange }) => {
+const StudentForm = ({ onSubmit, onChange, disabled, formData }) => {
   return (
     <form onSubmit={onSubmit}>
       <input name="Hours_Studied" type="number" min="0" max="168" value={formData.Hours_Studied || ''} placeholder="Hours Studied" onChange={onChange} disabled={disabled} required/>
